@@ -20,9 +20,10 @@ A better clipping tool for macOS, allowing users to clip and paste directly.
 ## Installation
 
 ### Option 1: Download from Releases
-1. Download `BetterClip.app.zip` from the [Releases](https://github.com/agger420/BetterClip/releases) page.
-2. Unzip it and drag `BetterClip.app` into `/Applications`.
-3. Open **BetterClip**. Because the app is not signed with an Apple Developer ID, macOS may block it on first launch—go to **System Settings → Privacy & Security** and click **Open Anyway**.
+1. Open the [Releases](https://github.com/agger420/BetterClip/releases) page and expand **Assets** on the latest release.
+2. Download **`BetterClip.app.zip`** — skip `Source code (zip)` and `Source code (tar.gz)`, which only contain raw source files for developers.
+3. Double-click to unzip and drag `BetterClip.app` into `/Applications`.
+4. Open **BetterClip**. Because the app is not signed with an Apple Developer ID, macOS may block it on first launch—go to **System Settings → Privacy & Security** and click **Open Anyway**.
 
 ### Option 2: Build from Source
 Clone the repository and compile it with `swiftc`:
