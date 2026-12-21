@@ -46,12 +46,15 @@ jobs:
         run: |
           ARCH=$(uname -m)
           {
+            printf '### Download & Install\n'
+            printf '1. Under **Assets** below, download **`BetterClip.app.zip`** (skip `Source code (zip)` and `Source code (tar.gz)` unless you want to compile the app yourself).\n'
+            printf '2. Unzip `BetterClip.app.zip` and drag `BetterClip.app` into `/Applications`.\n'
+            printf '3. Open **BetterClip**. If macOS prompts that the developer cannot be verified, go to **System Settings → Privacy & Security** and click **Open Anyway**.\n'
+            printf '4. Enable **BetterClip** under **System Settings → Privacy & Security → Screen & System Audio Recording**.\n\n'
             printf '### Compatibility\n'
             printf -- '- Built automatically on GitHub Actions (`macos-latest`, `%s`)\n\n' "$ARCH"
             printf '### Verification\n'
             printf -- '- SHA-256 (`BetterClip.app.zip`): `%s`\n\n' "$SHA256"
-            printf '### First Launch\n'
-            printf 'Unzip `BetterClip.app.zip`, drag `BetterClip.app` into `/Applications`, allow it under **System Settings → Privacy & Security** if macOS prompts, and enable **BetterClip** in **Screen & System Audio Recording**.\n'
           } > release-notes.md
 
           gh release create "$TAG" BetterClip.app.zip \
