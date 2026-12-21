@@ -1,6 +1,6 @@
 # BetterClip
 
-A better clipping tool for macOS, allowing users to clip and paste directly.
+A better clipping tool for macOS, allowing you to clip and then paste the image directly.
 
 ![BetterClip Preview]()
 
