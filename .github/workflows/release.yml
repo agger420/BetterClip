@@ -20,7 +20,7 @@ jobs:
       - name: Build BetterClip.app
         run: |
           mkdir -p build/BetterClip.app/Contents/MacOS
-          swiftc BetterClip.swift -o build/BetterClip.app/Contents/MacOS/BetterClip
+          swiftc -target arm64-apple-macos13.0 BetterClip.swift -o build/BetterClip.app/Contents/MacOS/BetterClip
           cp Info.plist build/BetterClip.app/Contents/Info.plist
           plutil -lint build/BetterClip.app/Contents/Info.plist
 
