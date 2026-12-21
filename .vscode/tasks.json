@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build and Run BetterClip",
+      "type": "shell",
+      "command": "killall BetterClip 2>/dev/null; mkdir -p /Applications/BetterClip.app/Contents/MacOS && swiftc \"${workspaceFolder}/BetterClip.swift\" -o /Applications/BetterClip.app/Contents/MacOS/BetterClip && cp \"${workspaceFolder}/Info.plist\" /Applications/BetterClip.app/Contents/Info.plist && open /Applications/BetterClip.app",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
