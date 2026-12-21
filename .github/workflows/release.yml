@@ -1,0 +1,60 @@
+name: Build and Release BetterClip
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build BetterClip.app
+        run: |
+          mkdir -p build/BetterClip.app/Contents/MacOS
+          swiftc BetterClip.swift -o build/BetterClip.app/Contents/MacOS/BetterClip
+          cp Info.plist build/BetterClip.app/Contents/Info.plist
+          plutil -lint build/BetterClip.app/Contents/Info.plist
+
+      - name: Package zip and compute SHA-256
+        id: package
+        run: |
+          ditto -c -k --keepParent build/BetterClip.app BetterClip.app.zip
+          SHA256=$(shasum -a 256 BetterClip.app.zip | awk '{print $1}')
+          echo "sha256=${SHA256}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BetterClip-app
+          path: BetterClip.app.zip
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          SHA256: ${{ steps.package.outputs.sha256 }}
+        run: |
+          ARCH=$(uname -m)
+          {
+            printf '### Compatibility\n'
+            printf -- '- Built automatically on GitHub Actions (`macos-latest`, `%s`)\n\n' "$ARCH"
+            printf '### Verification\n'
+            printf -- '- SHA-256 (`BetterClip.app.zip`): `%s`\n\n' "$SHA256"
+            printf '### First Launch\n'
+            printf 'Unzip `BetterClip.app.zip`, drag `BetterClip.app` into `/Applications`, allow it under **System Settings → Privacy & Security** if macOS prompts, and enable **BetterClip** in **Screen & System Audio Recording**.\n'
+          } > release-notes.md
+
+          gh release create "$TAG" BetterClip.app.zip \
+            --title "BetterClip ${TAG}" \
+            --notes-file release-notes.md \
+            --generate-notes
