@@ -2,7 +2,7 @@
 
 A better clipping tool for macOS, allowing you to clip and then paste the image directly.
 
-![BetterClip Preview]()
+![Preview](https://github.com/agger420/BetterClip/blob/main/assets/demo.gif)
 
 ## Features
 
