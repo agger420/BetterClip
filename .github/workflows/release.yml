@@ -23,6 +23,8 @@ jobs:
           swiftc -target arm64-apple-macos13.0 BetterClip.swift -o build/BetterClip.app/Contents/MacOS/BetterClip
           cp Info.plist build/BetterClip.app/Contents/Info.plist
           plutil -lint build/BetterClip.app/Contents/Info.plist
+          codesign --force --deep --sign - build/BetterClip.app
+          codesign --verify --deep --strict --verbose=2 build/BetterClip.app
 
       - name: Package zip and compute SHA-256
         id: package
